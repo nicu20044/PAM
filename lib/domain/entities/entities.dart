@@ -1,5 +1,5 @@
+// TODO Implement this library.// TODO Implement this library.// TODO Implement this library.import 'dart:ui' show Color;
 import 'package:flutter/material.dart';
-
 const kDefaultDescription =
     'Sportswear is no longer under culture, it is no longer indie or cobbled '
     'together as it once was. Sport is fashion today. The top is oversized in '
@@ -48,8 +48,6 @@ class Product {
   final int selectedColor;
   final List<int> ratingBreakdown; // procente pentru 5,4,3,2,1 stele
   final List<Review> reviews;
-  final List<String> similarIds;
-  final bool initiallyFavorite;
 
   const Product({
     required this.id,
@@ -61,7 +59,7 @@ class Product {
     this.description = kDefaultDescription,
     this.rating = 4.5,
     this.ratingCount = 40,
-    this.reviewCount = 12,
+    this.reviewCount = 0,
     this.gallery = const [],
     this.colors = const [
       ColorOption(id: 'black', name: 'Black', color: Color(0xFF1A1A1C)),
@@ -74,8 +72,6 @@ class Product {
     this.selectedColor = 0,
     this.ratingBreakdown = const [60, 25, 10, 3, 2],
     this.reviews = const [],
-    this.similarIds = const [],
-    this.initiallyFavorite = false,
   });
 
   String get thumb => image;
@@ -115,8 +111,8 @@ class PromoCard {
         required this.image});
 }
 
-/// Tot ce vine din JSON, deja transformat in obiecte.
-class StoreData {
+/// Raspunsul endpoint-ului /feed (pagina Home).
+class StoreFeed {
   final String storeName;
   final List<CategoryItem> categories;
   final HeroBanner hero;
@@ -125,9 +121,8 @@ class StoreData {
   final List<Product> recommended;
   final List<PromoCard> topCollections;
   final List<PromoCard> categoryPromos;
-  final List<Product> allProducts;
 
-  const StoreData({
+  const StoreFeed({
     required this.storeName,
     required this.categories,
     required this.hero,
@@ -136,21 +131,28 @@ class StoreData {
     required this.recommended,
     required this.topCollections,
     required this.categoryPromos,
-    required this.allProducts,
   });
 
-  Product? byId(String id) {
-    for (final p in allProducts) {
-      if (p.id == id) return p;
+  /// Toate produsele din feed, fara duplicate.
+  List<Product> get allProducts {
+    final map = <String, Product>{};
+    for (final p in [...featured, ...recommended]) {
+      map.putIfAbsent(p.id, () => p);
     }
-    return null;
+    return map.values.toList();
   }
+}
 
-  List<Product> similarFor(Product p) {
-    final fromJson = p.similarIds.map(byId).whereType<Product>().toList();
-    if (fromJson.isNotEmpty) return fromJson;
-    return allProducts.where((x) => x.id != p.id).take(4).toList();
-  }
+/// Raspunsul endpoint-ului /feed/details (pagina de produs).
+class ProductDetails {
+  final Product product;
+  final List<Product> similar;
+  final bool isFavorite;
+  const ProductDetails({
+    required this.product,
+    required this.similar,
+    required this.isFavorite,
+  });
 }
 
 class CartItem {

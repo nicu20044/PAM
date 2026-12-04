@@ -2,8 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../models/product.dart';
-
+import '../../domain/entities/entities.dart';
 enum PriceFilter { all, under35, mid, over50 }
 
 extension PriceFilterX on PriceFilter {

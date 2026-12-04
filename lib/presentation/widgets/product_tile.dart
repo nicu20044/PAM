@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../models/product.dart';
+import '../../domain/entities/entities.dart';
 import '../screens/product_screen.dart';
 import '../theme/app_theme.dart';
 import 'app_image.dart';

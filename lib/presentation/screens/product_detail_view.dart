@@ -3,24 +3,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../cubits/cart_cubit.dart';
-import '../cubits/catalog_cubit.dart';
 import '../cubits/favorites_cubit.dart';
-import '../models/product.dart';
+import '../../domain/entities/entities.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_image.dart';
 import '../widgets/product_tile.dart';
 import '../widgets/stars.dart';
 import 'cart_screen.dart';
 
-class ProductScreen extends StatefulWidget {
+class ProductDetailView extends StatefulWidget {
   final Product product;
-  const ProductScreen({super.key, required this.product});
+  final List<Product> similar;
+  const ProductDetailView(
+      {super.key, required this.product, required this.similar});
 
   @override
-  State<ProductScreen> createState() => _ProductScreenState();
+  State<ProductDetailView> createState() => _ProductDetailViewState();
 }
 
-class _ProductScreenState extends State<ProductScreen> {
+class _ProductDetailViewState extends State<ProductDetailView> {
   static const _heroHeight = 330.0;
 
   int _image = 0;
@@ -282,8 +283,7 @@ class _ProductScreenState extends State<ProductScreen> {
   }
 
   Widget _sheet(double bottomPad) {
-    final similar = context.read<CatalogCubit>().state.data?.similarFor(p) ??
-        const <Product>[];
+    final similar = widget.similar;
 
     return Container(
       width: double.infinity,

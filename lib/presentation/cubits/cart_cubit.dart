@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../models/product.dart';
+import '../../domain/entities/entities.dart';
 
 class CartCubit extends Cubit<List<CartItem>> {
   CartCubit() : super(const []);

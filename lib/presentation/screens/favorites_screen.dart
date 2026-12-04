@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../cubits/catalog_cubit.dart';
 import '../cubits/favorites_cubit.dart';
-import '../models/product.dart';
+import '../../domain/entities/entities.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_image.dart';
 import '../widgets/product_tile.dart';

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../cubits/catalog_cubit.dart';
-import '../models/product.dart';
+import '../../domain/entities/entities.dart';
 import '../theme/app_theme.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/app_image.dart';
@@ -163,12 +163,14 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         const SizedBox(height: 24),
-        GestureDetector(
+        CollectionCard(
+          fullBleed: true,
+          height: 105,
+          tag: data.newCollection.label,
+          title: data.newCollection.title.replaceAll(' & ', '\n& '),
+          image: data.newCollection.image,
+          circleColor: const Color(0xFFEAEAED),
           onTap: () => _openList('New Collection', data.allProducts),
-          child: AspectRatio(
-            aspectRatio: 375 / 158,
-            child: AppImage(data.newCollection.image),
-          ),
         ),
         const SizedBox(height: 28),
         SectionHeader(
